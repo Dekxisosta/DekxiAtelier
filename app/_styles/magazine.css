@@ -1,0 +1,54 @@
+/* ── Colophon ── */
+.colophon {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 25cqw;
+  column-gap: 5cqw;
+  padding: var(--space-56) var(--gutter) 0;
+  background: var(--black);
+  color: #fff;
+  overflow: hidden;
+}
+.colophon::before { content: ""; position: absolute; inset: 0 0 auto; height: 12px; background: linear-gradient(90deg, var(--blue) 5%, var(--cyan) 0 28%, var(--blue) 0 70%, var(--pink) 0 85%, var(--yellow) 0); }
+.colophon__title { color: #fff; font: 700 7.6cqw/0.95 var(--font-heading); letter-spacing: -0.07em; }
+.colophon__title span { display: inline-block; margin-left: 0.2em; color: var(--pink); font-size: 0.36em; letter-spacing: 0; rotate: -8deg; }
+
+.keychains { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-28) 0; max-width: 700px; margin: var(--space-28) 0 var(--space-48); padding: 0; list-style: none; }
+/* each row hangs from one continuous rail */
+.keychains li { position: relative; }
+.keychains li::before { content: ""; position: absolute; inset: 0 0 auto; height: 7px; background: #a9adb8; }
+.keychains li:first-child::before, .keychains li:nth-child(6n + 1)::before { border-radius: 4px 0 0 4px; }
+.keychains li:last-child::before, .keychains li:nth-child(6n)::before { border-radius: 0 4px 4px 0; }
+.keychains__link { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); color: #fff; font-size: 14px; font-weight: 600; }
+.keychains__link:hover .keychains__label { color: var(--yellow); }
+.keychain { display: block; width: 100%; max-width: 100px; height: auto; margin-top: -4px; overflow: visible; rotate: 2deg; }
+.keychain__mark { filter: invert(1); }
+.keychains li:nth-child(2n) .keychain { rotate: -3deg; }
+.keychains li:nth-child(3n) .keychain { rotate: 4deg; }
+.keychains__link:hover .keychain__edge, .keychains__link:focus-visible .keychain__edge { fill: var(--yellow); }
+
+.colophon__top { position: relative; align-self: end; display: block; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.colophon__top img { position: relative; display: block; width: 100%; height: auto; margin-bottom: -8%; transition: translate 0.3s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.colophon__top:hover img { translate: 0 -5%; }
+.colophon__burst { position: absolute; left: -14%; bottom: -22%; width: 128%; color: var(--blue); }
+.colophon__bubble {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-12);
+  padding: var(--space-10) var(--space-16);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--black);
+  font: 700 17px/1.1 var(--font-heading);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  rotate: -4deg;
+}
+.colophon__bubble::after { content: ""; position: absolute; left: 46%; top: 100%; margin-top: -1px; border: 9px solid transparent; border-top-color: #fff; border-bottom: 0; }
+
+.colophon__copy { position: relative; grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4) var(--space-24); margin: 0 calc(-1 * var(--gutter)); padding: var(--space-14) var(--gutter); background: var(--yellow); color: var(--black); font-size: 14px; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .colophon__top img { transition: none; } }
+
