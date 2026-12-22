@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ProfileMainView } from "@widgets/profile-main";
 import { GalleryViewer } from "@widgets/gallery-viewer";
-import { BlogViewer } from "@widgets/blog-viewer";
 import { CommissionSheet } from "@widgets/commissions-viewer";
 import {
   Testimonials,
@@ -17,12 +16,10 @@ import { AdminDashboard } from "@widgets/admin-dashboard";
 import { useIsTablet } from "@shared/hooks";
 import type { Tab } from "@shared/config/tabs";
 import type { Friend } from "@entities/friend";
-import type { BlogPost } from "@entities/blog-post";
 import type { CommissionInfo } from "@entities/commission";
 
 type HomeClientProps = {
   friends: Friend[];
-  posts: BlogPost[];
   initialTab: Tab;
   commissionInfo: CommissionInfo;
 };
@@ -33,7 +30,6 @@ const TAB_TITLES: Record<Tab, string> = {
   projects: "Projects",
   commissions: "Commissions",
   gallery: "Gallery",
-  blog: "Blog",
   admin: "Admin",
   dashboard: "Dashboard",
   testimonials: "Testimonials",
@@ -44,7 +40,6 @@ const TAB_TITLES: Record<Tab, string> = {
 
 export default function HomeClient({
   friends,
-  posts,
   initialTab,
   commissionInfo,
 }: HomeClientProps) {
@@ -88,7 +83,6 @@ export default function HomeClient({
                 {activeTab === "projects"     && <Projects />}
                 {activeTab === "commissions"  && <CommissionSheet info={commissionInfo} />}
                 {activeTab === "gallery"      && <GalleryViewer />}
-                {activeTab === "blog"         && <BlogViewer posts={posts} />}
                 {activeTab === "admin"        && <AdminLogin />}
                 {activeTab === "dashboard"    && <AdminDashboard onNavigateTab={selectTab} isActive />}
                 {activeTab === "testimonials" && <Testimonials />}

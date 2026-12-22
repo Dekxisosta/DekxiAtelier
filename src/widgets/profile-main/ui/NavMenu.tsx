@@ -25,7 +25,6 @@ type NavMenuProps = {
 
 const MINOR_LINKS: { tab: Tab; label: string; sub: string }[] = [
   { tab: "gallery", label: "Gallery",    sub: "archive"   },
-  { tab: "blog",    label: "Blog",       sub: "logbook"   },
 ];
 
 const THEMES: { key: ThemeKey; label: string }[] = [
