@@ -1,0 +1,53 @@
+/* ── Café Camellia: Discord band under a café awning ──
+   As tall as the Inkcord and Sonderfeld bands: --w and the breakpoints mirror inkcord.css. */
+.cafe {
+  --w: 1709;
+  --h: calc(459 * 100cqw / var(--w));
+  --stripe: calc(var(--h) * 0.14);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5cqw;
+  height: var(--h);
+  padding: 0 var(--gutter);
+  background: #fff;
+  color: #000;
+  overflow: hidden;
+}
+/* the awning: striped cloth, then a scalloped hem in the same stripes */
+.cafe::before, .cafe::after { content: ""; position: absolute; inset: 0 0 auto; height: var(--stripe); }
+.cafe::before { background: repeating-linear-gradient(to right, #005231 0 var(--stripe), #fff 0 calc(2 * var(--stripe))); }
+.cafe::after {
+  top: calc(var(--stripe) - 1px);
+  height: calc(var(--stripe) / 2 + 4px);
+  clip-path: inset(0 0 3px); /* hides the faint line where the gradient tile ends */
+  background:
+    radial-gradient(circle calc(var(--stripe) / 2) at calc(var(--stripe) / 2) 0, #005231 97%, transparent) 0 0 / calc(2 * var(--stripe)) 100% repeat-x,
+    radial-gradient(circle calc(var(--stripe) / 2) at calc(var(--stripe) * 1.5) 0, #fff 97%, transparent) 0 0 / calc(2 * var(--stripe)) 100% repeat-x;
+}
+.cafe__emblem { position: relative; z-index: 1; flex: none; width: auto; height: calc(var(--h) * 0.9); border-radius: 50%; }
+.cafe__text { position: relative; z-index: 1; padding-top: var(--stripe); }
+.cafe__kicker { margin: 0; color: #005231; font-size: clamp(16px, 2cqw, 26px); font-weight: 700; }
+.cafe__title { margin: 0; font: 800 7.4cqw/1 var(--font-heading); letter-spacing: -0.05em; }
+.cafe__link {
+  display: inline-block;
+  margin-top: 1.6cqw;
+  padding: 0.6em 1.3em;
+  border-radius: 99px;
+  background: #005231;
+  color: #fff;
+  font-size: clamp(16px, 1.8cqw, 24px);
+  font-weight: 700;
+}
+.cafe__link:hover { background: #000; color: #fff; }
+.cafe__link:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+
+@media (max-width: 1000px) { .cafe { --w: 1240; gap: 4cqw; } }
+@media (max-width: 700px) {
+  /* 172px: the row of badges under the Inkcord artwork */
+  .cafe { --w: 770; --h: calc(459 * 100cqw / var(--w) + 172px); --stripe: 36px; flex-direction: column; gap: 12px; }
+  .cafe__emblem { height: calc(var(--h) * 0.52); margin-top: 26px; }
+  .cafe__text { padding: 0; text-align: center; }
+  .cafe__title { font-size: 12cqw; }
+}
