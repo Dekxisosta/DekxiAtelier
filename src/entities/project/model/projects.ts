@@ -1,4 +1,4 @@
-/** A project shown in the Projects section. Edit this list by hand: nothing here is fetched. */
+/** A project shown in the Projects section. Edit this list by hand. Repositories pinned on GitHub are fetched and shown above it. */
 export type Project = {
   name: string;
   /** One or two sentences; leave empty to show none. */
@@ -89,6 +89,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "Tainote",
+    repo: "https://github.com/Dekxisosta/TainoteFX",
     description: "A JavaFX desktop note-taking app that tracks your writing habits — live word/character counts, WPM and session stats, SQLite-backed persistence, and theme/companion personalization (Light, Chaos, Sakura; Tairitsu, Agnes Tachyon, Megumin).",
     language: "Java",
     year: 2026,
