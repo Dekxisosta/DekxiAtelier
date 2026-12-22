@@ -50,6 +50,34 @@
 /* these logos are black: the inline invert was for the old dark theme */
 .column__body .quick-link img[style] { filter: none !important; }
 
+/* Titles: button pins for organizations, a pile of stickers for roles */
+.titles { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: var(--space-28) var(--space-40); }
+.titles__heading { margin-bottom: var(--space-16); color: var(--text-secondary); font: 600 15px/1.3 var(--font-body); letter-spacing: -0.02em; text-transform: none; }
+.pins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-18) var(--space-12); list-style: none; }
+.pin { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); font-size: 14px; font-weight: 600; text-align: center; }
+.pin img { width: 88px; height: 88px; border: 5px solid var(--pink); border-radius: 50%; background: #fff; box-shadow: 0 5px 0 var(--black); object-fit: cover; rotate: -6deg; }
+.pin:nth-child(2) img { border-color: var(--cyan); rotate: 5deg; }
+.pin:nth-child(3) img { border-color: var(--yellow); rotate: 4deg; }
+.pin:nth-child(4) img { border-color: var(--blue); rotate: -4deg; }
+.tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-14) var(--space-10); list-style: none; }
+.tag { padding: 0.42em 0.8em 0.48em; border-radius: 999px; background: var(--cyan); color: var(--black); font: 700 18px/1.1 var(--font-heading); letter-spacing: -0.045em; rotate: -2deg; }
+.tag:nth-child(3n) { border-radius: 8px; rotate: 1.5deg; }
+.tag:nth-child(4n + 1) { background: var(--yellow); }
+.tag:nth-child(4n + 2) { background: #ff9cc2; }
+.tag:nth-child(4n + 3) { background: var(--black); color: #fff; }
+.tag:nth-child(5n) { rotate: 3deg; }
+.tag--big { padding: 0.5em 0.7em 0.55em; border-radius: 14px; font-size: 27px; }
+.tag--big small { display: block; margin-top: 0.3em; font: 600 15px/1.2 var(--font-body); letter-spacing: -0.02em; }
+@container sheet (max-width: 760px) {
+  .titles { grid-template-columns: minmax(0, 1fr); }
+  .pins { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container sheet (max-width: 560px) {
+  .pins { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tag { font-size: 16px; }
+  .tag--big { font-size: 23px; }
+}
+
 /* Favorites: category tabs as small text links, then a strip of thumbnails */
 .column__body .favorites { display: flex; flex-direction: column; gap: var(--space-14); }
 .column__body .favorites-tabs { display: flex; flex-wrap: wrap; gap: var(--space-6); }
