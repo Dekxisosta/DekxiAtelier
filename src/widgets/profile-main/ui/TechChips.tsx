@@ -3,9 +3,8 @@ import { TECH_STACK, DEVICON, INVERTED } from "@entities/profile";
 export const EXTRA_CHIPS: { src: string; alt: string; invert?: boolean }[] = [
   { src: "https://railway.app/brand/logo-light.png", alt: "Railway" },
   {
-    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Roblox_Studio_logo.svg/512px-Roblox_Studio_logo.svg.png",
+    src: "https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/4X/5/2/b/52bce3b02f6c5dddf9dfd5390fa00a9b2be6fa38.png",
     alt: "Roblox Studio",
-    invert: true,
   },
 ];
 
