@@ -1,0 +1,65 @@
+/* ── Sonderfeld: pixel-art garden dome, 200 × 120 pixels, anchored bottom right ──
+   --px is the size of one art pixel. Keep it a whole number so the pixels stay square and sharp.
+   The band is as tall as the Inkcord one above it: --w and the breakpoints mirror inkcord.css. */
+.game {
+  --px: 6px;
+  --w: 1709;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: calc(459 * 100cqw / var(--w));
+  padding: 0 var(--gutter);
+  background: #0a0816;
+  color: #fff;
+  overflow: hidden;
+}
+/* the scene sits 6 pixels low, trading bare path for more of the monster */
+.game__scene, .game__anomaly { position: absolute; right: 0; bottom: calc(-6 * var(--px)); width: calc(200 * var(--px)); height: calc(120 * var(--px)); }
+.game__scene { isolation: isolate; background: url("/assets/games/sonderfeld-dome.png") 0 0 / 100% 100% no-repeat; }
+/* melts the art's left edge into the band */
+.game__scene { mask-image: linear-gradient(to right, transparent, #000 calc(60 * var(--px))); }
+/* vignette centred on Hanna: it covers the setting and the monsters, and only Hanna is drawn above it */
+.game__scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 83% 80%, rgb(9 7 20 / 0.62) calc(14 * var(--px)), rgb(9 7 20 / 0.82) calc(45 * var(--px)), rgb(9 7 20 / 0.97) calc(125 * var(--px)));
+}
+.game__hanna { z-index: 1; }
+.game__scene, .game__anomaly, .game__hanna { image-rendering: pixelated; }
+
+.game__anomaly { background: url("/assets/games/sonderfeld-anomaly.png") 0 0 / 100% 400% no-repeat; animation: anomaly 3.2s step-end infinite; }
+/* mostly still, with a blink and a short burst of glitching */
+@keyframes anomaly {
+  0%   { background-position-y: 0; }
+  28%  { background-position-y: 33.333%; }
+  56%  { background-position-y: 0; }
+  70%  { background-position-y: 66.667%; }
+  75%  { background-position-y: 100%; }
+  80%  { background-position-y: 33.333%; }
+  84%  { background-position-y: 100%; }
+  89%  { background-position-y: 0; }
+}
+
+.game__hanna {
+  position: absolute;
+  right: calc(18 * var(--px));
+  bottom: calc(8 * var(--px));
+  width: calc(32 * var(--px));
+  height: calc(32 * var(--px));
+  background: url("/assets/games/hanna-fischer.png") 0 0 / 2500% 100% no-repeat;
+  animation: hanna 5s steps(25, jump-none) infinite;
+}
+@keyframes hanna { to { background-position-x: 100%; } }
+
+.game__title { position: relative; margin: 0 0 0 -0.04em; color: #fff; font-size: 9cqw; line-height: 0.95; letter-spacing: -0.07em; white-space: nowrap; }
+
+@container sheet (max-width: 1239px) { .game { --px: 5px; } }
+@container sheet (max-width: 979px) { .game { --px: 4px; } }
+@media (max-width: 1000px) { .game { --w: 1240; --px: 5px; } .game__title { font-size: 8cqw; } }
+@media (max-width: 700px) {
+  /* 172px: the row of badges under the Inkcord artwork */
+  .game { --w: 770; align-items: flex-start; height: calc(459 * 100cqw / var(--w) + 172px); padding-top: 40px; }
+  .game__title { font-size: 14cqw; }
+}
+@media (prefers-reduced-motion: reduce) { .game__hanna, .game__anomaly { animation: none; } }
