@@ -145,15 +145,8 @@
 
 .poster__figure { position: relative; z-index: 3; align-self: end; margin: -4.5cqw 0 -5cqw 1cqw; pointer-events: none; }
 .poster__girl { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 14px rgba(20, 18, 22, 0.28)); }
-.barcode {
-  position: absolute;
-  right: 6%;
-  top: 82%;
-  width: 7.4cqw;
-  height: 3.4cqw;
-  border: 0.7cqw solid #fff;
-  background: #fff linear-gradient(90deg, #141216 0 8%, transparent 0 12%, #141216 0 15%, transparent 0 22%, #141216 0 32%, transparent 0 36%, #141216 0 40%, transparent 0 48%, #141216 0 51%, transparent 0 55%, #141216 0 66%, transparent 0 70%, #141216 0 74%, transparent 0 82%, #141216 0 90%, transparent 0 94%, #141216 0);
-}
+/* points to https://youtu.be/dQw4w9WgXcQ; pointer events let phones long-press it */
+.poster__qr { position: absolute; right: 2%; top: 72%; width: 10.5cqw; height: auto; rotate: 2deg; pointer-events: auto; }
 .poster__sticker { position: absolute; left: -3%; bottom: -4%; width: 28cqw; rotate: -6deg; }
 .poster__burst { display: block; width: 100%; color: var(--pink); }
 .poster__sticker img { position: absolute; left: 13%; top: 7%; width: 73%; height: auto; }
@@ -414,7 +407,7 @@
   .poster__script { font-size: 78cqw; top: 10cqw; }
   .poster__halftone { width: 100%; height: 45%; bottom: auto; top: 50cqw; }
   .poster__figure { width: 82cqw; margin: 0 auto; padding-top: 9cqw; }
-  .barcode { right: -4%; width: 17cqw; height: 8cqw; border-width: 1.5cqw; }
+  .poster__qr { right: -6%; top: 73%; width: 25cqw; }
   .poster__sticker { left: -8%; bottom: -11%; width: 49cqw; }
   .poster__sticker b { font-size: 9.6cqw; -webkit-text-stroke-width: 2.6cqw; }
   .poster__squiggle { width: 16cqw; right: -4%; }

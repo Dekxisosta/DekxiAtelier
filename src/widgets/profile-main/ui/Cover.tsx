@@ -72,7 +72,8 @@ export default function Cover({ friends, onNavigate }: CoverProps) {
 
             <div className="poster__figure" aria-hidden="true">
               <img className="poster__girl" src="/assets/collage/figure.webp" width={1036} height={1283} alt="" />
-              <span className="barcode" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="poster__qr" src="/assets/collage/qr.svg" width={31} height={31} alt="QR code" />
               <span className="poster__sticker">
                 <Burst className="poster__burst" />
                 <img src="/assets/collage/doodle.webp" width={781} height={817} alt="" />
