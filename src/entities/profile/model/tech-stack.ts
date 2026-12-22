@@ -7,6 +7,9 @@ export const TECH_STACK = [
   ["lua",         "Lua"],
   ["java",        "Java"],
   ["csharp",      "C#"],
+  ["rust",        "Rust"],
+  ["php",         "PHP"],
+  ["powershell",  "PowerShell"],
   ["react",       "React"],
   ["nextjs",      "Next.js"],
   ["astro",       "Astro"],
@@ -15,6 +18,8 @@ export const TECH_STACK = [
   ["bootstrap",   "Bootstrap"],
   ["sass",        "SCSS"],
   ["nodejs",      "Node.js"],
+  ["express",     "Express"],
+  ["tauri",       "Tauri"],
   ["spring",      "Spring Boot"],
   ["laravel",     "Laravel"],
   ["postgresql",  "PostgreSQL"],
@@ -22,6 +27,7 @@ export const TECH_STACK = [
   ["sqlite",      "SQLite"],
   ["mongodb",     "MongoDB"],
   ["supabase",    "Supabase"],
+  ["docker",      "Docker"],
   ["git",         "Git"],
   ["github",      "GitHub"],
   ["vercel",      "Vercel"],
@@ -33,4 +39,4 @@ export const TECH_STACK = [
 export const DEVICON = (name: string) =>
   `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${name}/${name}-original.svg`;
 
-export const INVERTED = new Set(["nextjs", "astro", "vercel", "notion", "github"]);
+export const INVERTED = new Set(["nextjs", "astro", "vercel", "notion", "github", "rust", "express"]);
