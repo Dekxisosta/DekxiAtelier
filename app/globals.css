@@ -21,4 +21,6 @@
 @import "./_styles/image-uploader.css";
 @import "./_styles/auth-terminal.css";
 @import "./_styles/magazine.css";
+@import "./_styles/columns.css";
+@import "./_styles/article.css";
 @import "./_styles/projects.css";

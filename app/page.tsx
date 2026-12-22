@@ -25,6 +25,7 @@ export default async function Page({ searchParams }: PageProps) {
     <HomeClient
       friends={friends}
       initialTab={initialTab}
+      initialOpen={isTab(params.tab) && params.tab !== "main"}
       commissionInfo={COMMISSION_INFO}
     />
   );

@@ -1,0 +1,5 @@
+/* ── Section content on paper: hairlines instead of boxes ── */
+
+.friends-main { padding: 0; }
+.tab-panel .admin-wrap { padding: 0 0 var(--space-48); }
+.tab-panel .admin-tabs-bar { top: 0; }
