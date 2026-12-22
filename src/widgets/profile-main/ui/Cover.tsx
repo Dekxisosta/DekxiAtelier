@@ -11,6 +11,7 @@ import CompanionRoster from "./CompanionRoster";
 import ContactSwap from "./ContactSwap";
 import { Burst, MarkerArrow, Pop, Squiggle, StarStamp } from "./Doodles";
 import Favorites from "./Favorites";
+import ShopAnnouncement from "./ShopAnnouncement";
 import GithubActivity from "./GithubActivity";
 import InterestsSection from "./InterestsSection";
 import Masthead from "./Masthead";
@@ -113,6 +114,7 @@ export default function Cover({ friends, onNavigate }: CoverProps) {
           </div>
         </section>
 
+        <ShopAnnouncement />
 
 
         <GithubActivity />
