@@ -74,6 +74,11 @@ export const COMMISSION_INFO: CommissionInfo = {
    * `thumb` is an optional small preview (720px wide) with its width and height.
    */
   samples: [
+    { id: "top-hat-ribbons", src: "/assets/samples/top-hat-ribbons.webp", thumb: "/assets/samples/thumbs/top-hat-ribbons.webp", width: 720, height: 468, alt: "Girl with lilac pigtails, a black feathered top hat and pink ribbons" },
+    { id: "sailor-wave", src: "/assets/samples/sailor-wave.webp", thumb: "/assets/samples/thumbs/sailor-wave.webp", width: 720, height: 540, alt: "Girl with long blue hair and green eyes in a sailor uniform, waving with both hands" },
+    { id: "parasol-garden", src: "/assets/samples/parasol-garden.webp", thumb: "/assets/samples/thumbs/parasol-garden.webp", width: 720, height: 720, alt: "Blonde horned girl in a purple kimono sitting among flowers beside a parasol" },
+    { id: "silver-chibi", src: "/assets/samples/silver-chibi.webp", thumb: "/assets/samples/thumbs/silver-chibi.webp", width: 720, height: 720, alt: "Chibi with long silver hair, violet eyes and a black headband" },
+    { id: "teddy-bear", src: "/assets/samples/teddy-bear.webp", thumb: "/assets/samples/thumbs/teddy-bear.webp", width: 720, height: 624, alt: "Pink-haired girl in a floral hat holding a brown teddy bear" },
     { id: "s3", src: "/assets/samples/Illustration16.png", thumb: "/assets/samples/thumbs/Illustration16.webp", width: 720, height: 901, alt: "Illustration by Dekxi" },
     { id: "s2", src: "/assets/samples/Illustration15.png", thumb: "/assets/samples/thumbs/Illustration15.webp", width: 720, height: 918, alt: "Illustration by Dekxi" },
     { id: "s10", src: "/assets/samples/bafkreigwdgfgmfwhgkihhvjblgdfpj7qushb2o4uklrecjafexl2vyvcoa.webp", thumb: "/assets/samples/thumbs/bafkreigwdgfgmfwhgkihhvjblgdfpj7qushb2o4uklrecjafexl2vyvcoa.webp", width: 720, height: 720, alt: "Illustration by Dekxi" },
