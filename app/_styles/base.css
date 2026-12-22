@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Mrs+Saint+Delafield&family=Bebas+Neue&display=swap');
 
 @font-face {
   font-family: 'Mikodacs';
@@ -17,105 +17,72 @@
   padding: 0;
 }
 
-/* ── AZUR LANE (default) ── */
-:root,
-[data-theme="azurlane"] {
-  --bg:             #323053;
-  --bg-dark:        #1f1d38;
-  --sidebar:        #2a2847;
+/* ── Collage poster: pale grey sheet, black plates, hot pink, with yellow and blue as spot colours ── */
+:root {
+  --bg:             #f2f0f4;
+  --bg-dark:        #e2dfe5;
+  --sidebar:        #e9e6ec;
 
-  --card:           rgba(50, 48, 83, 0.92);
-  --card-hover:     rgba(83, 71, 123, 0.95);
+  --card:           #ffffff;
+  --card-hover:     #ffffff;
 
-  --border:         #676994;
-  --border-hover:   #d1a4c8;
+  --border:         #cbc6cf;
+  --border-hover:   #141216;
 
-  --text-primary:   #f0dde2;
-  --text-secondary: #9d9dc1;
+  --text-primary:   #141216;
+  --text-secondary: #615c66;
 
-  --accent:         #d1a4c8;
-  --accent-light:   #f0dde2;
-  --accent-dim:     rgba(209, 164, 200, 0.22);
+  --accent:         #cc1a62;
+  --accent-light:   #cc1a62;
+  --accent-dim:     rgba(255, 92, 154, 0.12);
 
-  --white:          #f0dde2;
-  --black:          #14122a;
-  --shadow:         rgba(10, 8, 30, 0.6);
+  --white:          #ffffff;
+  --black:          #141216;
+  --shadow:         rgba(20, 18, 22, 0.14);
 
-  /* Azur Lane gold + glow overrides */
-  --gold-dark:      #5e4b32;
-  --gold:           #876d49;
-  --gold-light:     #f0dde2;
-  --gold-mid-dark:  #9979a1;
-  --gold-pale:      #d1a4c8;
-  --gold-deep:      #876d49;
-  --terminal-glow:  #9d9dc1;
-  --glitch-red:     #53477b;
-  --glitch-green:   #676994;
+  /* the old gold names, now muted ochre and ink */
+  --gold-dark:      #6b4a08;
+  --gold:           #a87410;
+  --gold-light:     #fdf0d3;
+  --gold-mid-dark:  #8a5f0c;
+  --gold-pale:      #a87410;
+  --gold-deep:      #8a5f0c;
+  --terminal-glow:  #615c66;
+  --glitch-red:     #cc1a62;
+  --glitch-green:   #615c66;
 
-  --github-level-0: #2a2848;
-  --github-level-1: #53477b;
-  --github-level-2: #676994;
-  --github-level-3: #9979a1;
-  --github-level-4: #d1a4c8;
+  --github-level-0: #e2dfe5;
+  --github-level-1: #ffc6dc;
+  --github-level-2: #ff94bd;
+  --github-level-3: #ff5c9a;
+  --github-level-4: #cc1a62;
 
-  --character-title: DESTROYER ;
-  --character-name: JAVELIN;
+  /* spot colours: fills and large type only, too light for small text */
+  --pink:   #ff5c9a;
+  --yellow: #f6b73c;
+  --blue:   #3f8fdc;
+  --cyan:   #7fdcec;
 
-  --banner-pos: 30%;
-  --banner-chibi: url(/assets/characters/javelin-icon.webp) ;
-  --banner-image: linear-gradient(120deg, #323053 0%, #53477b 45%, #9979a1 100%);
-  --bg-image: linear-gradient(160deg, #323053 0%, #1f1d38 100%);
-  --sidebar-image: none;
-}
+  --bg-image: none;
 
-[data-theme="ishmael"] {
-  --gold-dark:      #7a5a1e;
-  --gold:           #d4af37;
-  --gold-light:     #fff6d5;
-  --gold-mid-dark:  #a9791f;
-  --gold-pale:      #f6e2a0;
-  --gold-deep:      #b8860b;
-  --terminal-glow:  #d4ed3f;
-  --glitch-red:     #642911;
-  --glitch-green:   #0c4d29;
-  --github-level-0: #2d2419;
-  --github-level-1: #4a3a1f;
-  --github-level-2: #7a5a25;
-  --github-level-3: #a97e2f;
-  --github-level-4: #d4af37;
-  --bg:             #181412;
-  --bg-dark:        #0f0c0a;
-  --sidebar:        #221b18;
-
-  --card:           rgba(36, 29, 24, 0.92);
-  --card-hover:     rgba(58, 46, 34, 0.95);
-
-  --border:         #6b5332;
-  --border-hover:   #c69b4d;
-
-  --text-primary:   #f0e6d2;
-  --text-secondary: #d5ae62;
-
-  --accent:         #d2a14a;
-  --accent-light:   #f2cb79;
-  --accent-dim:     rgba(210, 161, 74, 0.22);
-
-  --white:          #f6eddc;
-  --black:          #090807;
-  --shadow:         rgba(0, 0, 0, 0.55);
-
-  --character-title: SINNER NO. 8 ;
-  --character-name: ISHMAEL;
-
-  --banner-pos: 30%;
-  --banner-chibi: url(/assets/characters/ishmael-icon.webp) ;
-  --banner-image: linear-gradient(120deg, #181412 0%, #4a3a1f 50%, #a97e2f 100%);
-  --bg-image: linear-gradient(160deg, #221b18 0%, #0f0c0a 100%);
-  --sidebar-image: none;
+  /* legacy HUD names, kept so older components still read well on paper */
+  --hud:            rgba(242, 240, 244, 0.94);
+  --hud-line:       #cbc6cf;
+  --cta:            #141216;
+  --cta-edge:       #141216;
+  --cta-2:          #cc1a62;
+  --cta-2-edge:     #cc1a62;
+  --metal:          #cbc6cf;
+  --metal-gold:     #a87410;
 }
 
 :root {
-  --font-heading:   'Mikodacs', 'Bebas Neue', sans-serif;
+  /* one tight grotesque throughout, a gothic for Japanese, a pen script for the signature */
+  --font-heading:   'Inter Tight', 'Zen Kaku Gothic New', 'Helvetica Neue', Arial, sans-serif;
+  --font-body:      'Inter Tight', 'Zen Kaku Gothic New', 'Helvetica Neue', Arial, sans-serif;
+  --font-script:    'Mrs Saint Delafield', cursive;
+  --font-mono:      'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --hex: none;
   --radius-card:    5px;
   --radius-avatar:  50%;
   --radius-pill:    4px;
@@ -203,20 +170,19 @@
   --space-64:  64px;
   --space-120: 120px;
 }
-:root {
-}
 body {
   margin: 0;
-  background-color: var(--black);
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--bg) 94.5%, transparent), color-mix(in srgb, var(--bg) 70%, transparent)),
-    var(--bg-image);
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
   min-height: 100vh;
-  font-family: 'Roboto', sans-serif;
+  background: #000;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "palt";
 }
+
+::selection { background: var(--accent); color: #fff; }
 
 html {
   scrollbar-gutter: stable;
@@ -227,41 +193,20 @@ a {
   color: inherit;
 }
 
-b{
-  color: var(--accent-light);
-}
+b { font-weight: 700; color: inherit; }
 
 h1, h2, h3 {
   font-family: var(--font-heading);
-  letter-spacing: 0.04em;
-  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  word-spacing: 0.08em;
+  line-height: 1.15;
+  color: var(--text-primary);
 }
 
-strong {
-  font-weight: 900;
-}
+strong { font-weight: 700; }
 
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.15;
-}
-
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image:
-    linear-gradient(var(--scrim-04) 1px, transparent 1px),
-    linear-gradient(90deg, var(--scrim-04) 1px, transparent 1px);
-  background-size: var(--space-40) var(--space-40);
-}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Global page scrollbar */
 ::-webkit-scrollbar {
@@ -275,8 +220,7 @@ body::after {
 
 ::-webkit-scrollbar-thumb {
   background: var(--border);
-  border-radius: var(--radius-pill);
-  border: var(--space-2) solid var(--bg-dark);
+  border: var(--space-3) solid var(--bg-dark);
 }
 
 ::-webkit-scrollbar-thumb:hover {

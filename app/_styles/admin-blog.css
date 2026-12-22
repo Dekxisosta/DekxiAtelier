@@ -56,7 +56,7 @@
 
 .md-editor-pane-label {
   padding: var(--space-6) var(--space-10);
-  font-family: 'Roboto', monospace;
+  font-family: var(--font-mono);
   font-size: 9.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -72,7 +72,7 @@
   background: transparent;
   resize: none;
   color: var(--text-primary);
-  font-family: 'Roboto', monospace;
+  font-family: var(--font-mono);
   font-size: 12.5px;
   line-height: 1.6;
   padding: var(--space-12);
