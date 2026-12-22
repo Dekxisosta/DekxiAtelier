@@ -1,0 +1,65 @@
+/* ── Inkcord Creatives: the shop's Etsy banner, 1709 × 459 units ──
+   --w is how many of those units fit across the section and --x is where the crop starts,
+   so narrower screens zoom in on the logo instead of shrinking everything. */
+.inkcord {
+  --w: 1709;
+  --x: 0;
+  --u: calc(100cqw / var(--w));
+  position: relative;
+  height: calc(459 * var(--u));
+  background: #fff;
+  color: #2b2b2b;
+  overflow: hidden;
+}
+.inkcord__name { margin: 0; }
+.inkcord__art { position: absolute; top: 0; left: calc(var(--x) * -1 * var(--u)); width: calc(1709 * var(--u)); max-width: none; height: auto; }
+
+.inkcord__link {
+  position: absolute;
+  left: calc((385 - var(--x)) * var(--u));
+  top: calc(323 * var(--u));
+  display: grid;
+  place-items: center;
+  width: calc(338 * var(--u));
+  height: calc(76 * var(--u));
+  border-radius: 99px;
+  background: #343434;
+  color: #fff;
+  font: 400 calc(46 * var(--u))/1 'Bebas Neue', var(--font-heading);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background 0.15s;
+}
+.inkcord__link:hover { background: var(--accent); color: #fff; }
+.inkcord__link:focus-visible { outline: 3px solid #343434; outline-offset: 3px; }
+
+
+.inkcord__badges { list-style: none; }
+.inkcord__badges li {
+  position: absolute;
+  left: calc((1096 - var(--x)) * var(--u));
+  top: calc(100 * var(--u));
+  display: grid;
+  place-content: center;
+  width: calc(180 * var(--u));
+  height: calc(180 * var(--u));
+  background: url("/assets/shop/inkcord-badge.svg") center / contain no-repeat;
+  color: #fff;
+  font-size: calc(25 * var(--u));
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.inkcord__badges li + li { left: calc((1264 - var(--x)) * var(--u)); top: calc(233 * var(--u)); }
+
+@media (max-width: 1000px) {
+  .inkcord { --w: 1240; --x: 222; }
+}
+@media (max-width: 700px) {
+  /* the yellow card runs on below the artwork to hold the text and badges */
+  .inkcord { --w: 770; --x: 222; height: auto; padding: calc(459 * var(--u)) var(--gutter) var(--space-28) calc(130 * var(--u)); background: #fff linear-gradient(to right, transparent calc(93.5 * var(--u)), #fde730 0) 0 calc(458 * var(--u)) no-repeat; }
+  .inkcord__link { width: calc(400 * var(--u)); height: 46px; font-size: 26px; }
+  .inkcord__badges { display: flex; gap: var(--space-12); margin-top: var(--space-16); }
+  .inkcord__badges li, .inkcord__badges li + li { position: static; width: 128px; height: 128px; font-size: 16px; }
+}

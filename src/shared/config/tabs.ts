@@ -7,7 +7,6 @@ export const TAB_IDS = [
   "projects",
   "certificates",
   "affiliations",
-  "blog",
   "admin",
   "dashboard",
 ] as const;
@@ -29,7 +28,6 @@ export const TAB_META: { id: Tab; label: string; icon: string; path: string }[] 
   { id: "projects",     label: "projects.repo",     icon: "code-slash-outline",           path: "~/dev/projects" },
   { id: "certificates", label: "certs.log",         icon: "ribbon-outline",               path: "~/dev/certs" },
   { id: "affiliations", label: "affiliations.net",  icon: "business-outline",             path: "~/dev/affiliations" },
-  { id: "blog",         label: "blog.csv",          icon: "reader-outline",               path: "~/main/blog" },
   { id: "admin",        label: "admin-sys.jsx",     icon: "lock-closed-outline",          path: "~/admin/login" },
   { id: "dashboard",    label: "dashboard.sys",     icon: "grid-outline",                 path: "~/admin/dashboard" },
 ];

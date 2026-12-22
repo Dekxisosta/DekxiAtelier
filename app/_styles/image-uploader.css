@@ -33,7 +33,7 @@
 }
 
 .admin-upload-row input[type="file"] {
-  font-family: 'Roboto', sans-serif;
+  font-family: var(--font-body);
   font-size: 11px;
   color: var(--text-secondary);
   max-width: 100%;

@@ -55,8 +55,7 @@ export const COMMISSION_INFO: CommissionInfo = {
   revisionPolicy:
     "2 minor revisions included at the sketch stage. Changes requested after lineart is approved may incur an added fee.",
   usageRights: "For personal, non-commercial use only unless a commercial license is purchased separately.",
-  contactNote:
-    "Send requests via DM with references attached — form links and Discord are on the main profile page.",
+  contactNote: "Attach your references and a short description of the piece.",
   faq: [
     { id: "f1", question: "Can I ask for WIP updates?",   answer: "Yes — sketch and lineart stages are shared before final rendering." },
     { id: "f2", question: "Do you do traditional media?", answer: "No, all work is digital, done in Clip Studio Paint." },
@@ -72,18 +71,24 @@ export const COMMISSION_INFO: CommissionInfo = {
   /**
    * Drop image files into /public/assets/samples/ and update the src paths here.
    * Supported formats: .jpg .jpeg .png .webp .gif
+   * `thumb` is an optional small preview (720px wide) with its width and height.
    */
   samples: [
-    { id: "s1",  src: "/assets/samples/Illustration9.png",                                         alt: "Illustration",  caption: "Illustration"  },
-    { id: "s2",  src: "/assets/samples/Illustration15.png",                                        alt: "Illustration",  caption: "Illustration"  },
-    { id: "s3",  src: "/assets/samples/Illustration16.png",                                        alt: "Illustration",  caption: "Illustration"  },
-    { id: "s4",  src: "/assets/samples/Illustration30.png",                                        alt: "Illustration",  caption: "Illustration"  },
-    { id: "s5",  src: "/assets/samples/Illustration35.png",                                        alt: "Illustration",  caption: "Illustration"  },
-    { id: "s6",  src: "/assets/samples/Illustration38.png",                                        alt: "Illustration",  caption: "Illustration"  },
-    { id: "s7",  src: "/assets/samples/bafkreid3hfaqgqquldndjpjkc4vur7fdxwb7kismrlij32pindo4o3ju6a.webp", alt: "Illustration", caption: "Illustration" },
-    { id: "s8",  src: "/assets/samples/bafkreidseb3u2evobqybnsv2mfxi6ljhzdx7ose6vk7edu7z5htaldtfxm.webp", alt: "Illustration", caption: "Illustration" },
-    { id: "s9",  src: "/assets/samples/bafkreiguvyqxnef3ccdhnepz6qw2haovtrwdjchs52p4xg7n7aaxvoi5rq.webp", alt: "Illustration", caption: "Illustration" },
-    { id: "s10", src: "/assets/samples/bafkreigwdgfgmfwhgkihhvjblgdfpj7qushb2o4uklrecjafexl2vyvcoa.webp", alt: "Illustration", caption: "Illustration" },
-    { id: "s11", src: "/assets/samples/bafkreihizs5fpvdpittnuapg7p27gvgu2gycl3q2cs6367bfbrufyre3jq.webp", alt: "Illustration", caption: "Illustration" },
+    { id: "top-hat-ribbons", src: "/assets/samples/top-hat-ribbons.webp", thumb: "/assets/samples/thumbs/top-hat-ribbons.webp", width: 720, height: 468, alt: "Girl with lilac pigtails, a black feathered top hat and pink ribbons" },
+    { id: "sailor-wave", src: "/assets/samples/sailor-wave.webp", thumb: "/assets/samples/thumbs/sailor-wave.webp", width: 720, height: 540, alt: "Girl with long blue hair and green eyes in a sailor uniform, waving with both hands" },
+    { id: "parasol-garden", src: "/assets/samples/parasol-garden.webp", thumb: "/assets/samples/thumbs/parasol-garden.webp", width: 720, height: 720, alt: "Blonde horned girl in a purple kimono sitting among flowers beside a parasol" },
+    { id: "silver-chibi", src: "/assets/samples/silver-chibi.webp", thumb: "/assets/samples/thumbs/silver-chibi.webp", width: 720, height: 720, alt: "Chibi with long silver hair, violet eyes and a black headband" },
+    { id: "teddy-bear", src: "/assets/samples/teddy-bear.webp", thumb: "/assets/samples/thumbs/teddy-bear.webp", width: 720, height: 624, alt: "Pink-haired girl in a floral hat holding a brown teddy bear" },
+    { id: "s3", src: "/assets/samples/Illustration16.png", thumb: "/assets/samples/thumbs/Illustration16.webp", width: 720, height: 901, alt: "Illustration by Dekxi" },
+    { id: "s2", src: "/assets/samples/Illustration15.png", thumb: "/assets/samples/thumbs/Illustration15.webp", width: 720, height: 918, alt: "Illustration by Dekxi" },
+    { id: "s10", src: "/assets/samples/bafkreigwdgfgmfwhgkihhvjblgdfpj7qushb2o4uklrecjafexl2vyvcoa.webp", thumb: "/assets/samples/thumbs/bafkreigwdgfgmfwhgkihhvjblgdfpj7qushb2o4uklrecjafexl2vyvcoa.webp", width: 720, height: 720, alt: "Illustration by Dekxi" },
+    { id: "s8", src: "/assets/samples/bafkreidseb3u2evobqybnsv2mfxi6ljhzdx7ose6vk7edu7z5htaldtfxm.webp", thumb: "/assets/samples/thumbs/bafkreidseb3u2evobqybnsv2mfxi6ljhzdx7ose6vk7edu7z5htaldtfxm.webp", width: 720, height: 602, alt: "Illustration by Dekxi" },
+    { id: "s1", src: "/assets/samples/Illustration9.png", thumb: "/assets/samples/thumbs/Illustration9.webp", width: 720, height: 720, alt: "Illustration by Dekxi" },
+    { id: "s4", src: "/assets/samples/Illustration30.png", thumb: "/assets/samples/thumbs/Illustration30.webp", width: 720, height: 784, alt: "Illustration by Dekxi" },
+    { id: "s5", src: "/assets/samples/Illustration35.png", thumb: "/assets/samples/thumbs/Illustration35.webp", width: 720, height: 893, alt: "Illustration by Dekxi" },
+    { id: "s6", src: "/assets/samples/Illustration38.png", thumb: "/assets/samples/thumbs/Illustration38.webp", width: 720, height: 797, alt: "Illustration by Dekxi" },
+    { id: "s7", src: "/assets/samples/bafkreid3hfaqgqquldndjpjkc4vur7fdxwb7kismrlij32pindo4o3ju6a.webp", thumb: "/assets/samples/thumbs/bafkreid3hfaqgqquldndjpjkc4vur7fdxwb7kismrlij32pindo4o3ju6a.webp", width: 720, height: 720, alt: "Illustration by Dekxi" },
+    { id: "s9", src: "/assets/samples/bafkreiguvyqxnef3ccdhnepz6qw2haovtrwdjchs52p4xg7n7aaxvoi5rq.webp", thumb: "/assets/samples/thumbs/bafkreiguvyqxnef3ccdhnepz6qw2haovtrwdjchs52p4xg7n7aaxvoi5rq.webp", width: 720, height: 393, alt: "Illustration by Dekxi" },
+    { id: "s11", src: "/assets/samples/bafkreihizs5fpvdpittnuapg7p27gvgu2gycl3q2cs6367bfbrufyre3jq.webp", thumb: "/assets/samples/thumbs/bafkreihizs5fpvdpittnuapg7p27gvgu2gycl3q2cs6367bfbrufyre3jq.webp", width: 720, height: 444, alt: "Illustration by Dekxi" },
   ],
 };

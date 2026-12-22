@@ -55,6 +55,11 @@ export type CommissionSample = {
   id: string;
   /** Path relative to /public, e.g. "/assets/samples/chibi-bust-01.jpg" */
   src: string;
+  /** Small preview for grids; falls back to src. */
+  thumb?: string;
+  /** Size of the preview, to hold its place while it loads. */
+  width?: number;
+  height?: number;
   alt: string;
   /** Optional label shown on hover, e.g. "Chibi Bust · Rendered" */
   caption?: string;

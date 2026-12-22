@@ -1,146 +1,166 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import type { GithubRepo, GithubCollaborator } from "@shared/api/github";
+import { useEffect, useMemo, useState } from "react";
+import { Pin, Search } from "lucide-react";
+import { PROJECTS, type Project } from "@entities/project";
 
-const PROFILE_URL = "https://github.com/Dekxisosta";
+import type { PinnedRepo } from "@shared/api/github-pinned";
 
-function timeAgo(iso: string): string {
-  const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000);
-  if (days < 1) return "today";
-  if (days < 30) return `${days}d ago`;
-  if (days < 365) return `${Math.floor(days / 30)}mo ago`;
-  return `${Math.floor(days / 365)}y ago`;
+type Pinned = Project & { repo: string; images: string[]; icon: string | null };
+
+const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
+const toPinned = (r: PinnedRepo): Pinned => ({
+  name: r.name,
+  description: r.description,
+  language: r.language ?? undefined,
+  year: r.year,
+  site: r.homepage ?? undefined,
+  repo: r.url,
+  tags: r.topics,
+  images: r.images,
+  icon: r.icon,
+});
+
+/** Languages, most used first. */
+function countLanguages(projects: Project[]) {
+  const counts = new Map<string, number>();
+  for (const { language } of projects) if (language) counts.set(language, (counts.get(language) ?? 0) + 1);
+  return [...counts].sort((a, b) => b[1] - a[1]);
 }
 
-function ProjectGallery({ images, name }: { images: string[]; name: string }) {
-  const [active, setActive] = useState(0);
-  const [broken, setBroken] = useState<Set<string>>(new Set());
-  const visible = images.filter((src) => !broken.has(src));
-  if (visible.length === 0) return null;
-  const current = visible[Math.min(active, visible.length - 1)];
+function matches(p: Project, query: string) {
+  const text = [p.name, p.description, p.language, ...(p.tags ?? [])].join(" ").toLowerCase();
+  return query.toLowerCase().split(/\s+/).every((word) => text.includes(word));
+}
 
+function Links({ project: p }: { project: Project }) {
+  if (!p.site && !p.repo) return null;
   return (
-    <div className="project-gallery">
-      <a href={current} target="_blank" rel="noopener noreferrer" className="project-cover-link">
+    <p className="project__links">
+      {p.site && <a href={p.site} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${p.name}`}>Visit site</a>}
+      {p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer" aria-label={`Source code of ${p.name}`}>Source</a>}
+    </p>
+  );
+}
+
+/** A pinned repository: large cover, with thumbnails when the repository has more images. */
+function PinnedCard({ project: p }: { project: Pinned }) {
+  const [current, setCurrent] = useState(0);
+  const cover = p.images[current];
+  return (
+    <li className="pinned">
+      <div className="pinned__cover">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className="project-cover"
-          src={current}
-          alt={`${name} preview`}
-          loading="lazy"
-          onError={() => setBroken((prev) => new Set(prev).add(current))}
-        />
-      </a>
-      {visible.length > 1 && (
-        <div className="project-thumbs">
-          {visible.map((src, i) => (
-            <button
-              key={src}
-              type="button"
-              className={`project-thumb${src === current ? " is-active" : ""}`}
-              onClick={() => setActive(i)}
-              aria-label={`Show image ${i + 1} of ${visible.length}`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={src}
-                alt=""
-                loading="lazy"
-                onError={() => setBroken((prev) => new Set(prev).add(src))}
-              />
-            </button>
+        {cover ? <img src={cover} alt={`${p.name}, image ${current + 1} of ${p.images.length}`} /> : p.icon ? <img className="pinned__icon" src={p.icon} alt="" /> : p.name.slice(0, 2).toLowerCase()}
+      </div>
+      {p.images.length > 1 && (
+        <ul className="pinned__thumbs">
+          {p.images.map((src, i) => (
+            <li key={src}>
+              <button type="button" aria-label={`Show image ${i + 1} of ${p.name}`} aria-pressed={i === current} onClick={() => setCurrent(i)}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={src} alt="" loading="lazy" />
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
-    </div>
+      <div className="pinned__body">
+        <h3 className="project__name">{p.name}</h3>
+        <p className="project__meta">{[p.language, p.year].filter(Boolean).join(", ")}</p>
+        {p.description && <p className="project__text">{p.description}</p>}
+        <Links project={p} />
+      </div>
+    </li>
   );
 }
 
-function Collaborators({ people }: { people: GithubCollaborator[] }) {
-  if (people.length === 0) return null;
+function Row({ project: p }: { project: Project }) {
   return (
-    <div className="project-collabs" aria-label="Collaborators">
-      <span className="project-collabs-label">with</span>
-      <ul className="project-collab-list">
-        {people.slice(0, 10).map((c) => (
-          <li key={c.login}>
-            <a href={c.url} target="_blank" rel="noopener noreferrer" title={c.login} className="project-collab">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${c.avatarUrl}${c.avatarUrl.includes("?") ? "&" : "?"}s=48`} alt={c.login} loading="lazy" />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <li className="project">
+      <div className="project__tile" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {p.image ? <img src={p.image} alt="" loading="lazy" /> : p.name.slice(0, 2).toLowerCase()}
+      </div>
+      <div className="project__body">
+        <h3 className="project__name">{p.name}</h3>
+        <p className="project__meta">{[p.language, p.year].filter(Boolean).join(", ")}</p>
+        {p.description && <p className="project__text">{p.description}</p>}
+        <Links project={p} />
+      </div>
+    </li>
   );
 }
 
+/** The Projects section: repositories pinned on GitHub, then the fixed list from entities/project. */
 export default function Projects() {
-  const [repos, setRepos] = useState<GithubRepo[] | null>(null);
-  const [error, setError] = useState(false);
+  const [query, setQuery] = useState("");
+  const [language, setLanguage] = useState("");
+  const [liveOnly, setLiveOnly] = useState(false);
+  // null while loading; stays empty when GitHub can't be reached, leaving just the fixed list
+  const [pinned, setPinned] = useState<Pinned[] | null>(null);
 
   useEffect(() => {
-    const ctrl = new AbortController();
-    fetch("/api/github/repos", { signal: ctrl.signal })
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((data: GithubRepo[]) => setRepos(data))
-      .catch((e) => {
-        if (e?.name !== "AbortError") setError(true);
-      });
-    return () => ctrl.abort();
+    const abort = new AbortController();
+    fetch("/api/github/pinned", { signal: abort.signal })
+      .then((res) => (res.ok ? res.json() : []))
+      .then((repos: PinnedRepo[]) => setPinned(repos.map(toPinned)))
+      .catch(() => { if (!abort.signal.aborted) setPinned([]); });
+    return () => abort.abort();
   }, []);
 
+  const rest = useMemo(() => {
+    const names = new Set(pinned?.map((p) => slug(p.name)));
+    const urls = new Set(pinned?.map((p) => p.repo));
+    return PROJECTS.filter((p) => !names.has(slug(p.name)) && !(p.repo && urls.has(p.repo)));
+  }, [pinned]);
+  const all = useMemo(() => [...(pinned ?? []), ...rest], [pinned, rest]);
+  const languages = useMemo(() => countLanguages(all), [all]);
+
+  const keep = (p: Project) => (!language || p.language === language) && (!liveOnly || Boolean(p.site)) && matches(p, query.trim());
+  const shownPinned = (pinned ?? []).filter(keep);
+  const shownRest = rest.filter(keep);
+  const total = shownPinned.length + shownRest.length;
+  const reset = () => { setQuery(""); setLanguage(""); setLiveOnly(false); };
+
   return (
-    <section className="projects-section">
-      <div className="projects-head">
-        <h2 className="section-title">Projects</h2>
-        <a className="projects-profile-link" href={PROFILE_URL} target="_blank" rel="noopener noreferrer">
-          @Dekxisosta on GitHub →
-        </a>
+    <section>
+      <div className="toolbar">
+        <label className="toolbar__search">
+          <Search size={20} aria-hidden="true" />
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search projects" aria-label="Search projects" />
+        </label>
+        <select value={language} onChange={(e) => setLanguage(e.target.value)} aria-label="Language">
+          <option value="">All languages</option>
+          {languages.map(([name, n]) => <option key={name} value={name}>{name} ({n})</option>)}
+        </select>
+        <label className="toolbar__check">
+          <input type="checkbox" checked={liveOnly} onChange={(e) => setLiveOnly(e.target.checked)} />
+          Has a live site
+        </label>
+        <p className="toolbar__count" aria-live="polite">{total} of {all.length}</p>
       </div>
 
-      {error ? (
-        <p className="section-empty-state">Couldn&apos;t load repositories from GitHub right now.</p>
-      ) : repos === null ? (
-        <p className="section-empty-state">Loading repositories…</p>
-      ) : repos.length === 0 ? (
-        <p className="section-empty-state">No public repositories yet.</p>
-      ) : (
-        <div className="projects-grid">
-          {repos.map((r) => (
-            <article key={r.id} className="project-card">
-              {r.images?.length > 0 && <ProjectGallery images={r.images} name={r.name} />}
-              <div className="project-head">
-                <h3 className="project-title">
-                  <a href={r.url} target="_blank" rel="noopener noreferrer">{r.name}</a>
-                </h3>
-                {r.language && <span className="project-lang">{r.language}</span>}
-              </div>
-              <p className="project-description">{r.description ?? "No description."}</p>
-
-              {r.topics.length > 0 && (
-                <div className="project-tags">
-                  {r.topics.slice(0, 5).map((t) => <span key={t} className="project-tag">{t}</span>)}
-                </div>
-              )}
-
-              <Collaborators people={r.collaborators ?? []} />
-
-              <div className="project-meta">
-                <span className="project-stat project-stat--star" title="Stars">★ {r.stars}</span>
-                <span className="project-stat" title="Forks">⑂ {r.forks}</span>
-                <span className="project-meta-date">pushed {timeAgo(r.pushedAt)}</span>
-              </div>
-
-              <div className="project-links">
-                <a className="project-link" href={r.url} target="_blank" rel="noopener noreferrer">repo →</a>
-                {r.homepage && (
-                  <a className="project-link project-link--live" href={r.homepage} target="_blank" rel="noopener noreferrer">live →</a>
-                )}
-              </div>
-            </article>
-          ))}
+      {(pinned === null || shownPinned.length > 0) && (
+        <>
+          <h2 className="projects__heading"><Pin size={22} aria-hidden="true" /> Pinned</h2>
+          <ul className="pinned-list" aria-busy={pinned === null}>
+            {pinned === null
+              ? Array.from({ length: 6 }, (_, i) => <li className="pinned pinned--loading" key={i} aria-hidden="true" />)
+              : shownPinned.map((p) => <PinnedCard key={p.name} project={p} />)}
+          </ul>
+        </>
+      )}
+      {shownRest.length > 0 && (
+        <>
+          {(pinned === null || shownPinned.length > 0) && <h2 className="projects__heading">Everything else</h2>}
+          <ul className="projects">{shownRest.map((p) => <Row key={p.name} project={p} />)}</ul>
+        </>
+      )}
+      {pinned !== null && total === 0 && (
+        <div className="empty">
+          <p>No projects match that.</p>
+          <button type="button" className="button" onClick={reset}>Clear filters</button>
         </div>
       )}
     </section>

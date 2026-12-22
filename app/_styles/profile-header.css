@@ -253,70 +253,6 @@
 }
 
 /* Interests pills */
-.interests-section {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-  padding: 0 var(--space-4);
-}
-
-.interests-heading {
-  margin: var(--space-4) 0 0;
-  color: var(--white);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.7;
-}
-
-.interests-heading:not(:first-child) {
-  margin-top: var(--space-10);
-}
-
-.interests-pills-wrap {
-  display: flex;
-  gap: var(--space-6);
-  flex-wrap: wrap;
-}
-
-.interest-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--space-6) var(--space-12);
-  background: var(--bg);
-  border: 1px dashed var(--border);
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-}
-
-/* organization pills: round logo before the name */
-.interest-pill--org {
-  gap: var(--space-8);
-  padding-left: var(--space-6);
-}
-
-.interest-pill__logo {
-  display: block;
-  width: 20px;
-  height: 20px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  object-fit: cover;
-  user-select: none;
-}
-
-.interest-pill:hover {
-  background: var(--card-hover);
-  border-color: var(--border-hover);
-  color: var(--white);
-  transform: translateY(-1px);
-}
 /* Github Section*/
 .github-graph-section {
   display: flex;
@@ -426,11 +362,6 @@
   100% { transform: translateX(-50%); }
 }
 
-/* Social links in the left column */
-.social-links {
-  justify-content: center;
-}
-
 /* BYF / DNI popover content */
 .about-notes {
   display: flex;
@@ -440,41 +371,6 @@
 
 .about-notes .byf-dni-text {
   margin: 0;
-}
-
-/* ── Overlay links: one button on the character stage that opens a popover ── */
-.social-links-collapsed {
-  position: absolute;
-  top: var(--space-14);
-  left: var(--space-14);
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 54px;
-  height: 54px;
-  filter: drop-shadow(0 2px 4px var(--scrim-45));
-}
-
-.social-links-toggle {
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border-radius: 50%;
-  border: none;
-  background: color-mix(in srgb, var(--bg-dark) 78%, transparent);
-  backdrop-filter: blur(3px);
-}
-
-/* frame sits above the button, same look as the link icon frames */
-.social-links-toggle-frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-  z-index: 2;
 }
 
 .social-links-popover-grid {
