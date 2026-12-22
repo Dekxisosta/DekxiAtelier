@@ -1,109 +1,58 @@
-import type { PricingTable as PricingTableType, PriceStage } from "@entities/commission";
+import type { PricingTable as PricingTableType, PriceRow, PriceStage } from "@entities/commission";
 import { PRICE_STAGE_LABELS } from "@entities/commission";
 
-const STAGE_ICONS: Record<PriceStage, string> = {
-  sketch:   "pencil-outline",
-  lineart:  "create-outline",
-  flats:    "color-palette-outline",
-  rendered: "sparkles-outline",
-};
+export type Choice = { row: PriceRow; stage: PriceStage };
 
-/**
- * Parses a price string like "$8-12" or "$30-50" into [low, high] numbers.
- * Returns null if the string doesn't match the expected format.
- */
-function parsePriceRange(price: string): [number, number] | null {
-  const match = price.match(/^\$(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/);
-  if (!match) return null;
-  return [parseFloat(match[1]), parseFloat(match[2])];
-}
-
-/**
- * Applies a discount percentage to a price string.
- * "$8-12" at 25% off → "$6-9"
- */
-function applyDiscount(price: string, discountPercent: number): string {
-  const range = parsePriceRange(price);
-  if (!range) return price;
-  const factor = 1 - discountPercent / 100;
-  const low  = Math.round(range[0] * factor);
-  const high = Math.round(range[1] * factor);
+/** Applies a discount to a price range: "$8-12" at 25% off is "$6-9". Anything else is returned as it is. */
+export function applyDiscount(price: string, percent = 0): string {
+  const range = price.match(/^\$(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/);
+  if (!range || !percent) return price;
+  const [low, high] = [range[1], range[2]].map((n) => Math.round(parseFloat(n) * (1 - percent / 100)));
   return `$${low}-${high}`;
 }
 
-export default function PricingTable({ table }: { table: PricingTableType }) {
-  const lastStage = table.stages[table.stages.length - 1];
-  const discount  = table.discountPercent;
+type Props = {
+  table: PricingTableType;
+  choice: Choice;
+  onChoose: (choice: Choice) => void;
+};
 
+/** Every price is a button: picking one fills in the order card. */
+export default function PricingTable({ table, choice, onChoose }: Props) {
   return (
-    <div className="commission-block">
-      <h3 className="commission-block-title">
-        Rates
-        {discount && (
-          <span className="commission-discount-badge">
-            <ion-icon name="pricetag-outline" />
-            {discount}% OFF
-          </span>
-        )}
-        {table.rushNote && (
-          <span className="commission-price-footnote-badge">
-            <ion-icon name="flash-outline" />
-            {table.rushNote}
-          </span>
-        )}
-        {table.turnaroundNote && (
-          <span className="commission-price-footnote-badge">
-            <ion-icon name="time-outline" />
-            {table.turnaroundNote}
-          </span>
-        )}
-      </h3>
-      <div className="commission-price-table-wrap">
-        <table className="commission-price-table">
-          <thead>
-            <tr>
-              <th className="commission-price-th-type">Type</th>
-              {table.stages.map((stage) => (
-                <th
-                  key={stage}
-                  className={stage === lastStage ? "commission-price-th-premium" : ""}
-                >
-                  <span className="commission-price-th-inner">
-                    <ion-icon name={STAGE_ICONS[stage]} />
-                    {PRICE_STAGE_LABELS[stage]}
-                  </span>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {table.rows.map((row, i) => (
-              <tr key={row.id} className={i % 2 === 1 ? "commission-price-row-alt" : ""}>
-                <td className="commission-price-td-type">{row.type}</td>
-                {table.stages.map((stage) => {
-                  const original = row.prices[stage] ?? "—";
-                  const discounted = discount ? applyDiscount(original, discount) : null;
-                  return (
-                    <td
-                      key={stage}
-                      className={stage === lastStage ? "commission-price-td-premium" : ""}
-                    >
-                      {discounted && discounted !== original ? (
-                        <span className="commission-price-cell">
-                          <span className="commission-price-original">{original}</span>
-                          <span className="commission-price-discounted">{discounted}</span>
-                        </span>
-                      ) : (
-                        original
-                      )}
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
+    <table className="prices">
+      <thead>
+        <tr>
+          <th scope="col">Type</th>
+          {table.stages.map((stage) => <th key={stage} scope="col">{PRICE_STAGE_LABELS[stage]}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {table.rows.map((row) => (
+          <tr key={row.id}>
+            <th scope="row">{row.type}</th>
+            {table.stages.map((stage) => {
+              const price = row.prices[stage];
+              if (!price) return <td key={stage}>—</td>;
+              const final = applyDiscount(price, table.discountPercent);
+              return (
+                <td key={stage}>
+                  <button
+                    type="button"
+                    className="price"
+                    aria-pressed={choice.row.id === row.id && choice.stage === stage}
+                    aria-label={`${row.type}, ${PRICE_STAGE_LABELS[stage]}: ${final}`}
+                    onClick={() => onChoose({ row, stage })}
+                  >
+                    {final !== price && <s>{price}</s>}
+                    {final}
+                  </button>
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
