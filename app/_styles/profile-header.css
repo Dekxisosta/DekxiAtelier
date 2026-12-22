@@ -362,11 +362,6 @@
   100% { transform: translateX(-50%); }
 }
 
-/* Social links in the left column */
-.social-links {
-  justify-content: center;
-}
-
 /* BYF / DNI popover content */
 .about-notes {
   display: flex;
@@ -376,41 +371,6 @@
 
 .about-notes .byf-dni-text {
   margin: 0;
-}
-
-/* ── Overlay links: one button on the character stage that opens a popover ── */
-.social-links-collapsed {
-  position: absolute;
-  top: var(--space-14);
-  left: var(--space-14);
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 54px;
-  height: 54px;
-  filter: drop-shadow(0 2px 4px var(--scrim-45));
-}
-
-.social-links-toggle {
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border-radius: 50%;
-  border: none;
-  background: color-mix(in srgb, var(--bg-dark) 78%, transparent);
-  backdrop-filter: blur(3px);
-}
-
-/* frame sits above the button, same look as the link icon frames */
-.social-links-toggle-frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-  z-index: 2;
 }
 
 .social-links-popover-grid {
